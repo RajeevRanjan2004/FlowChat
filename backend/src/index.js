@@ -27,6 +27,7 @@ const configuredOrigins = (process.env.CLIENT_URL || '')
 const devOrigins = ['http://localhost:5173', 'http://localhost:5000'];
 const allowedOrigins = process.env.NODE_ENV === 'production' ? configuredOrigins : [...configuredOrigins, ...devOrigins];
 const allowOrigin = (origin, callback) => {
+  // Allow if no origin, or if allowedOrigins is empty (fallback), or if origin is in list
   if (!origin || allowedOrigins.length === 0 || allowedOrigins.includes(origin)) {
     callback(null, true);
     return;
