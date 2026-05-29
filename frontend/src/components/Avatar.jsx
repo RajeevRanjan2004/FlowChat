@@ -1,4 +1,12 @@
+import { useEffect, useState } from 'react';
+
 export default function Avatar({ src, name, size = 48 }) {
+  const [imgError, setImgError] = useState(false);
+
+  useEffect(() => {
+    setImgError(false);
+  }, [src]);
+
   const initials = name
     ?.split(' ')
     .map((n) => n[0])
@@ -6,13 +14,15 @@ export default function Avatar({ src, name, size = 48 }) {
     .slice(0, 2)
     .toUpperCase();
 
-  if (src) {
+  if (src && !imgError) {
     return (
       <img
+        key={src}
         className="avatar"
         src={src}
         alt={name}
         style={{ width: size, height: size }}
+        onError={() => setImgError(true)}
       />
     );
   }

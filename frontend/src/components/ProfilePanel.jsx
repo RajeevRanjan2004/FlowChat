@@ -24,6 +24,7 @@ export default function ProfilePanel({ onClose, onOpenPrivacy }) {
       if (avatarFile) fd.append('avatar', avatarFile);
       const data = await userApi.updateProfile(token, fd);
       updateUser(data.user);
+      setAvatarFile(null);
       setMsg('Profile updated!');
     } catch (err) {
       setMsg(err.message);
