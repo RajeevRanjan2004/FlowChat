@@ -3,7 +3,7 @@ import Chat from '../models/Chat.js';
 import Message from '../models/Message.js';
 import User from '../models/User.js';
 import { protect } from '../middleware/auth.js';
-import { upload } from '../middleware/upload.js';
+import { getUploadedUrl, upload } from '../middleware/upload.js';
 import { areFriends } from '../utils/friends.js';
 
 const router = express.Router();
@@ -137,7 +137,7 @@ router.post('/:id/avatar', protect, upload.single('avatar'), async (req, res) =>
     return res.status(403).json({ message: 'Admin only' });
   }
   if (req.file) {
-    chat.avatar = `/uploads/${req.file.filename}`;
+    chat.avatar = getUploadedUrl(req.file);
     await chat.save();
   }
   res.json({ chat });

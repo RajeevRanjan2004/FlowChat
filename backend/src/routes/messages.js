@@ -2,7 +2,7 @@ import express from 'express';
 import Message from '../models/Message.js';
 import Chat from '../models/Chat.js';
 import { protect } from '../middleware/auth.js';
-import { upload } from '../middleware/upload.js';
+import { getUploadedUrl, upload } from '../middleware/upload.js';
 
 const router = express.Router();
 
@@ -44,7 +44,7 @@ router.post('/:chatId', protect, upload.single('media'), async (req, res) => {
 
   if (req.file) {
     type = req.body.type || getMediaType(req.file.mimetype);
-    mediaUrl = `/uploads/${req.file.filename}`;
+    mediaUrl = getUploadedUrl(req.file);
     mediaName = req.file.originalname;
   }
 

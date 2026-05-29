@@ -1,7 +1,7 @@
 import express from 'express';
 import User from '../models/User.js';
 import { protect } from '../middleware/auth.js';
-import { upload } from '../middleware/upload.js';
+import { getUploadedUrl, upload } from '../middleware/upload.js';
 
 const router = express.Router();
 
@@ -52,7 +52,7 @@ router.put('/profile', protect, upload.single('avatar'), async (req, res) => {
   if (name) req.user.name = name;
   if (about !== undefined) req.user.about = about;
   if (phone !== undefined) req.user.phone = phone;
-  if (req.file) req.user.avatar = `/uploads/${req.file.filename}`;
+  if (req.file) req.user.avatar = getUploadedUrl(req.file);
   await req.user.save();
   res.json({ user: req.user.toPublic() });
 });
