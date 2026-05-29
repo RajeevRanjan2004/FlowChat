@@ -21,7 +21,9 @@ export const SocketProvider = ({ children }) => {
       return;
     }
 
-    const socketUrl = import.meta.env.VITE_SOCKET_URL || 'http://localhost:5000';
+    const socketUrl =
+      import.meta.env.VITE_SOCKET_URL ||
+      (import.meta.env.PROD ? window.location.origin : 'http://localhost:5000');
     const s = io(socketUrl, {
       auth: { token },
       transports: ['websocket', 'polling'],
