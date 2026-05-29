@@ -41,6 +41,9 @@ app.use('/api/chats', chatRoutes);
 app.use('/api/messages', messageRoutes);
 app.use('/api/friends', friendRoutes);
 app.use('/api/notifications', notificationRoutes);
+app.get("/", (req, res) => {
+  res.send("ChatFlow API Running 🚀");
+});
 
 app.get('/api/health', (_req, res) => res.json({ ok: true }));
 
