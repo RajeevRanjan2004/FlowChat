@@ -1,4 +1,4 @@
-const API = '/api';
+const API = import.meta.env.VITE_API_URL + '/api';
 
 const getHeaders = (token, isForm = false) => {
   const headers = {};
@@ -102,6 +102,7 @@ export const friendApi = {
   cancel: (token, requestId) =>
     request(`/friends/request/${requestId}`, { method: 'DELETE', headers: getHeaders(token) }),
 };
+
 
 export const notificationApi = {
   list: (token) => request('/notifications', { headers: getHeaders(token) }),
